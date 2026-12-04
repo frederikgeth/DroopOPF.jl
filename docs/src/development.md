@@ -1,5 +1,8 @@
 # Development
 
+See [source layers and repository layout](source_layout.md) before adding a
+module or moving code across the data/model/algorithm boundary.
+
 ## Local checks
 
 Run the package tests from the repository root:
@@ -52,3 +55,13 @@ the built pages visually, including curves, circuit signs and equation tables.
 The link checker checks local targets/anchors and teaching-figure metadata; the
 Documenter build executes tutorial assertions. Neither substitutes for reviewing
 the physical meaning of a formula.
+
+## Source ownership checks
+
+```sh
+python3 tools/check_layers.py
+python3 -m unittest discover -s tools -p test_layers.py
+```
+
+The inventory covers every production Julia source file and records mixed-role
+compatibility files. These checks run in CI alongside the library ownership gate.

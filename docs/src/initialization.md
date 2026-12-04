@@ -207,8 +207,9 @@ sequence, original-limit replay, common reserve floor and handoff ledger.
 The per-stage result.opf.objective records that stage's objective (zero, reserve,
 or total Pg). The older joint_design_metrics objective comparison assumes the
 ordinary dispatch-distance objective; use stage.loss_mw for staged loss reporting.
-The reusable API is local and opt-in; no package release or consumer dependency
-pin update has been made.
+The reusable API remains opt-in. Source-layer refactoring preserves this sequence;
+consumer content pins must match the reviewed implementation. Historical receipts
+retain their recorded source identities.
 
 ```@meta
 CurrentModule = DroopOPF

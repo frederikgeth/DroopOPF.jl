@@ -10,8 +10,15 @@ using Test, DroopOPF, PowerModels
     contract = NetworkDesignContract(data, Dict(), regulation, equipment)
     digest = network_contract_digest(contract)
     @test Base.get_extension(DroopOPF, :DroopOPFPowerModelsExt) !== nothing
+    extension = Base.get_extension(DroopOPF, :DroopOPFPowerModelsExt)
+    source_root = dirname(dirname(pathof(DroopOPF)))
+    for layer in ("data", "validation", "algorithms", "io")
+        @test realpath(joinpath(source_root, "src", layer, "network_design_contract.jl")) in realpath.(extension.KERNEL_FILES)
+    end
     @test_throws ArgumentError NetworkDesignContract(merge(data, Dict("per_unit"=>false)), Dict(), regulation, equipment)
     @test_throws ErrorException solve_network_design(contract; max_iterations=0)
+    prepared = extension._build_network_design_lane(contract, contract.controls, contract.data)
+    @test extension.termination_status(prepared.pm.model) == extension.JuMP.MOI.OPTIMIZE_NOT_CALLED
     result = solve_network_design(contract; hessian="exact")
     @test result["accepted"]
     @test replay_network_design(contract, result)

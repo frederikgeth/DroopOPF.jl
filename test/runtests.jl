@@ -38,6 +38,7 @@ using DroopOPF
     include("test_tap_optimization.jl")
     include("test_shunt_optimization.jl")
     include("test_joint_design.jl")
+    include("test_source_layer_contexts.jl")
     include("test_staged_joint_design.jl")
     include("test_joint_smoothing.jl")
     include("test_multi_period.jl")

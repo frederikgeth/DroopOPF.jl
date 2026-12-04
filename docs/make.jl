@@ -47,6 +47,7 @@ const PUBLIC_PAGES = [
         "Reference" => [
             "API" => "api.md",
             "Development" => "development.md",
+            "Source layers and layout" => "source_layout.md",
         ],
     ]
 
