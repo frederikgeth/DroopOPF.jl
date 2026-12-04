@@ -40,6 +40,36 @@ capability limits. The caller supplies ratings and measurement locations. RAW
 MBASE and source impedance do not establish converter ratings or virtual
 impedance. See [static inverter capability](static_inverters.md).
 
+## Prepare a solved model for design
+
+![Data preparation and handoff flowchart showing source verification, inventory reconciliation, explicit study changes, control/equipment declarations, separate source/start audits and the four-stage core solve.](assets/teaching/prepared_handoff_workflow.svg)
+
+The prepared-network interface accepts an already selected solved model and a
+separate numerical state. Consumer-specific CSV reconciliation, technology
+selection, subsystem extraction and study capability assumptions belong to the
+consumer. They are not automatic library data repairs.
+
+| Preparation step | Required record |
+|---|---|
+| Select source | Manifest-bound model/state, identities, units and parser/reduction provenance |
+| Reconcile devices | Source bus/machine IDs, retained-model mapping, availability and explicit roles; unresolved required identities block |
+| Prepare a copy | Original versus prepared P/Q bounds, signed injections and any disabled or replaced devices |
+| Declare controls | Measured buses, active-response anchors/weights, droop parameters, AVR targets and sharing |
+| Declare equipment | Fixed settings or explicitly selected source-supported bounds; no inferred manufacturer freedom |
+| Audit the handoff | Separate source-state and prepared-start residuals, missing/assumed ratings and target control equations |
+
+An explicit consumer policy may extend P bounds to contain saved signed PG or
+replace selected Q bounds. Such changes must be labeled study assumptions and
+recorded separately from untouched source artifacts. A cap based on Pmax is not
+interchangeable with a cap based on apparent rating Smax. The core terminal
+`qv_inverter` policy uses the declared apparent-rating basis; a consumer must
+record any different preparation convention.
+
+The prepared guess need not already satisfy its new controls or capability
+bounds. The feasibility solve must establish an accepted target-contract
+operating point before reserve optimization proceeds. Missing information is not
+filled by silently changing physical limits.
+
 ## Initialization and handoff
 
 A qualified same-contract state is the preferred starting point. Nearby states
@@ -66,6 +96,30 @@ transfers voltage, generator outputs, control/equipment settings, active-respons
 signals, AVR settings and sharing variables. It checks the handoff contract and
 replays each accepted state. Initial residual diagnostics distinguish the
 requested start from the first iterate used by the solver.
+
+## What crosses each stage boundary
+
+The contract fixes physical bounds, control roles, shared parameters, equipment
+freedom, objectives and numerical budgets. Permitted variables can move during
+initialization as well as design; a complete handoff does not freeze them unless
+the contract explicitly requires it.
+
+| Quantity | Handoff and bounds |
+|---|---|
+| VM / VA | Full accepted state, declared voltage/angle limits and island reference anchors |
+| PG / QG | Full accepted injections, prepared capability bounds and declared response/control laws |
+| IBR slopes / references | Accepted settings within supplied design bounds and regulated-bus sharing |
+| AVR targets / sharing variables | Accepted targets and all sharing auxiliaries; missing sharing starts are rejected |
+| Response signals | Accepted island/scenario signals with the original preventive anchors |
+| Taps / shunts | Accepted selected settings within declared bounds; unselected equipment stays fixed |
+| Reactive reserve | Replayed initialized fraction becomes the fixed downstream floor |
+
+The reserve and design stages retain strict numerical checks: `tol=1e-8`,
+`constr_viol_tol=1e-10`, zero bound relaxation, `acceptable_iter=0`, and 1e-9
+bound/slack pushes and fractions. Prepared-network cold feasibility has its
+separate exact-Hessian/adaptive-barrier preparation settings. Hessian choices
+and budgets are numerical options, not physical-limit relaxations. Default
+prepared-network budgets are 3,000 iterations and 1,200 CPU seconds per stage.
 
 ## Staged design objectives
 

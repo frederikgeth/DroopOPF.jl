@@ -62,6 +62,15 @@ The examples execute and check their results during the documentation build.
 - PSS/E RAW 33/34/36 parsing and supported-subset saved-solution checking.
 
 See the [release scope](docs/src/release_scope.md) for qualification and limitations.
+## Repository structure
+
+See [source layers and repository layout](docs/src/source_layout.md) for the data,
+models, formulations, algorithms, validation and reporting responsibilities.
+`python3 tools/check_layers.py --list` prints the checked source inventory.
+Compatibility entrypoints preserve public APIs; the separated implementations
+require an explicit consumer content-pin update. Retired study drivers and
+generated evidence remain local/private.
+
 ## Run and test
 
 ```sh

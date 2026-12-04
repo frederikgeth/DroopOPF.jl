@@ -99,8 +99,46 @@ def review_workflow():
     svg.save('design_review_workflow')
 
 
+def source_layers():
+    svg = SVG('Source layers from declared data to a validated result', h=950)
+    stages = [
+        (65, ['I/O and consumer preparation', 'Preserve source identity; declare any study changes']),
+        (215, ['Data and physical models', 'Records, bounds, control laws and AC equations']),
+        (365, ['Formulations', 'Construct variables, constraints and objectives; no solve']),
+        (515, ['Algorithms', 'Configure solver, execute stages and transfer primals']),
+        (665, ['Independent validation', 'Replay physics, controls, bounds and reserve']),
+        (815, ['Reporting and candidate review', 'Present qualified scope, metrics and evaluation gaps']),
+    ]
+    for i, (y, lines) in enumerate(stages):
+        svg.box(70, y, 850, 90, lines, TEAL if i in (0, 4) else BLUE)
+        if i < len(stages)-1:
+            svg.line(495, y+90, 495, y+150, arrow=True)
+    svg.save('source_layer_workflow')
+
+
+def prepared_handoff():
+    svg = SVG('Data preparation and the complete handoff to design', h=1210)
+    stages = [
+        (65, ['Select a manifest-bound solved model and state', 'Check hashes, units, identities and supported semantics']),
+        (220, ['Reconcile the retained device inventory', 'Ambiguous required identities block preparation']),
+        (375, ['Copy the model and apply explicit study policies', 'Record source/prepared bounds, device roles and assumptions']),
+        (530, ['Declare controls, response and equipment freedom', 'Bounds, sharing, measurements and fixed settings']),
+        (685, ['Audit source and prepared starting states separately', 'A prepared guess may still violate the target equations']),
+        (840, ['Hand contract and complete starting primal to the core', 'Do not reparse RAW or silently repair source data']),
+        (995, ['Run feasibility, reserve, design feasibility and loss', 'Each accepted stage transfers all primals and passes replay']),
+    ]
+    for i, (y, lines) in enumerate(stages):
+        svg.box(55, y, 890, 100, lines, TEAL if i in (2, 5) else BLUE)
+        if i < len(stages)-1:
+            svg.line(500, y+100, 500, y+155, arrow=True)
+    svg.text(500, 1160, 'Failure stops the sequence; numerical failure is not an infeasibility proof.', 16)
+    svg.save('prepared_handoff_workflow')
+
+
 if __name__ == '__main__':
     input_workflow()
     staged_workflow()
     review_workflow()
-    print('Generated three workflow teaching flowcharts')
+    source_layers()
+    prepared_handoff()
+    print('Generated five workflow teaching flowcharts')

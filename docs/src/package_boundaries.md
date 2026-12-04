@@ -10,6 +10,12 @@ and assurance. DroopOPF does not depend on DroopDesign or its dynamic backends.
 Q's independent static equations remain useful verification/tracing machinery;
 they do not become a second production SCOPF implementation.
 
+See [source layers](source_layout.md) for the internal data/model/formulation/algorithm
+ownership map and its checked foundational boundaries. The ten extracted API
+families have physical layer directories and compatibility entrypoints, while
+sharing the existing Julia package namespace. Source fingerprints change with
+these implementation files; historical receipts retain their original bindings.
+
 ## Supported boundary
 
 Use exported APIs and preserve case, controller, scenario and period identities.
